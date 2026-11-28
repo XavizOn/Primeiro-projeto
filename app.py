@@ -1,43 +1,100 @@
+import time
+
 ## Controle de registro simples.
 # Menu inicial do sistema de registro de usuários.
-while True: 
-    print('\nMenu inicial')
-    print('1 - Cadatrar Cliente')
-    print('2 - Listar Clientes')
-    print('3 - Alterar Cliente')
-    print('4 - Remover Cliente')
-    print('5 - Sair')
+clientes = []  # Lista para armazenar os clientes cadastrados.
+while True:
+    print("\nMenu Inicial")
+    print("1. Cadastrar Cliente")
+    print("2. Listar Clientes")
+    print("3. Alterar Cliente")
+    print("4. Remover Cliente")
+    print("5. Sair")
 
-    opcao = input('Digite a opção desejada: ')
+    # Solicita ao usuário que escolha uma opção do menu.
+    opcao = input("Escolha uma opção: ")
+    print("*" * 20)
 
+    # Valida a opção escolhida e executa a ação correspondente.
     if opcao == "1":
-        print('Opcao de Cadastro de Cliente selecionada')
-        codigo = input('Digite o código do cliente: ')
-        nome = input('Digite o nome do cliente: ')
+        time.sleep(
+            1
+        )  # Simula um pequeno atraso para melhorar a experiência do usuário.
+        print("Cadastrar cliente.")
+        código_cliente = input(
+            "Digite o ID do cliente: "
+        )  # Pede o ID do cliente, faz uma checagem, se o cliente exite o processo para se não..
+        # o processo continua e o cliente é cadastrado.
+        existente = False
+        for cliente in clientes:
+            if cliente["id"] == código_cliente:
+                existente = True
+                break
 
-        print(f'Clinte cadastrado com sucesso! Código: {codigo}, Nome: {nome}')
-        
+        if existente:
+            print(f"Cliente com ID {código_cliente} já está cadastrado.")
+        else:
+            nome_cliente = input("Digite o nome do cliente: ")
+            clientes.append({"id": código_cliente, "nome": nome_cliente})
+
+        print(
+            f"Cliente cadastrado com sucesso! ID: {código_cliente}, Nome: {nome_cliente}"
+        )
+
     elif opcao == "2":
-        print('Opcao de Listar Clientes selecionada')
-        
+        time.sleep(
+            1
+        )  # Simula um pequeno atraso para melhorar a experiência do usuário.
+        print("Listar cliente selecionado.")
+
+        if not clientes:
+            print("Nenhum cliente cadastrado.")
+        else:
+            for cliente in clientes:
+                print(f"Código: {cliente['id']}, Nome: {cliente['nome']}")
+
     elif opcao == "3":
-        print('Opcao de Alterar Cliente selecionada')
-        codigo = input('Digite o código do cliente que deseja alterar: ')
-        novo_nome = input('Digite o novo nome do cliente: ')
-        
-        print(f'Cliente com código {codigo} alterado com sucesso para o nome: {novo_nome}')
-        
+        time.sleep(
+            1
+        )  # Simula um pequeno atraso para melhorar a experiência do usuário.
+        # Aqui o código permite alterar o nome de um cliente existente, solicitando o ID do cliente e o novo nome.
+        print("Alterar cliente selecionado.")
+        código_cliente = input("Digite o ID do cliente que deseja alterar: ")
+
+        cliente_encontrado = None
+        for cliente in clientes:
+            if cliente["id"] == código_cliente:
+                cliente_encontrado = cliente
+                break
+
+        if cliente_encontrado:
+            novo_nome = input("Digite o novo nome do cliente: ")
+            cliente_encontrado["nome"] = novo_nome
+            nome_cliente = novo_nome  # Atualiza o nome do cliente para exibição na mensagem de sucesso.
+            print(
+                f"Cliente atualizado com sucesso! ID: {código_cliente}, Novo Nome: {nome_cliente}"
+            )
+        else:
+            print(f"Cliente com ID {código_cliente} não encontrado.")
+
     elif opcao == "4":
-        print('Opcao de Remover Cliente selecionada')
-        codigo = input('Digite o código do cliente que deseja remover: ')
-        
-        print(f'Cliente com código {codigo} removido com sucesso!')
-        
+        time.sleep(
+            1
+        )  # Simula um pequeno atraso para melhorar a experiência do usuário.
+        print("Remover cliente selecionado.")
+        código_cliente = input("Digite o ID do cliente que deseja remover: ")
+        for i, cliente in enumerate(clientes):
+            if cliente["id"] == código_cliente:
+                del clientes[i]
+                break
+        print(f"Cliente com ID {código_cliente} removido com sucesso!")
+
     elif opcao == "5":
-        print('Opcao de Sair selecionada')
+        time.sleep(
+            1
+        )  # Simula um pequeno atraso para melhorar a experiência do usuário.
+        print("Saindo do sistema.")
         break
+
     else:
-        print('Opção escolhida não existe, por favor "selecione uma opção válida.')
-
-
-    
+        print("Opção inválida. Por favor, escolha uma opção válida.")
