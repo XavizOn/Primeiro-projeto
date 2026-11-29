@@ -1,4 +1,6 @@
 import time
+import banco
+import funcoes
 
 ## Controle de registro simples.
 # Menu inicial do sistema de registro de usuários.
@@ -9,7 +11,8 @@ while True:
     print("2. Listar Clientes")
     print("3. Alterar Cliente")
     print("4. Remover Cliente")
-    print("5. Sair")
+    print("5. Buscar Cliente")
+    print("6. Sair")
 
     # Solicita ao usuário que escolha uma opção do menu.
     opcao = input("Escolha uma opção: ")
@@ -21,25 +24,25 @@ while True:
             1
         )  # Simula um pequeno atraso para melhorar a experiência do usuário.
         print("Cadastrar cliente.")
-        código_cliente = input(
+        codigo_cliente = input(
             "Digite o ID do cliente: "
         )  # Pede o ID do cliente, faz uma checagem, se o cliente exite o processo para se não..
         # o processo continua e o cliente é cadastrado.
         existente = False
         for cliente in clientes:
-            if cliente["id"] == código_cliente:
+            if cliente["id"] == codigo_cliente:
                 existente = True
                 break
 
         if existente:
-            print(f"Cliente com ID {código_cliente} já está cadastrado.")
+            print(f"Cliente com ID: {codigo_cliente} já está cadastrado.")
         else:
             nome_cliente = input("Digite o nome do cliente: ")
-            clientes.append({"id": código_cliente, "nome": nome_cliente})
+            clientes.append({"id": codigo_cliente, "nome": nome_cliente})
 
-        print(
-            f"Cliente cadastrado com sucesso! ID: {código_cliente}, Nome: {nome_cliente}"
-        )
+            print(
+                f"Cliente cadastrado com sucesso! ID: {codigo_cliente}, Nome: {nome_cliente}"
+            )
 
     elif opcao == "2":
         time.sleep(
@@ -59,37 +62,61 @@ while True:
         )  # Simula um pequeno atraso para melhorar a experiência do usuário.
         # Aqui o código permite alterar o nome de um cliente existente, solicitando o ID do cliente e o novo nome.
         print("Alterar cliente selecionado.")
-        código_cliente = input("Digite o ID do cliente que deseja alterar: ")
+        codigo_cliente = input("Digite o ID do cliente que deseja alterar: ")
 
         cliente_encontrado = None
         for cliente in clientes:
-            if cliente["id"] == código_cliente:
+            if cliente["id"] == codigo_cliente:
                 cliente_encontrado = cliente
-                break
+                break   
 
         if cliente_encontrado:
             novo_nome = input("Digite o novo nome do cliente: ")
             cliente_encontrado["nome"] = novo_nome
             nome_cliente = novo_nome  # Atualiza o nome do cliente para exibição na mensagem de sucesso.
             print(
-                f"Cliente atualizado com sucesso! ID: {código_cliente}, Novo Nome: {nome_cliente}"
+                f"Cliente atualizado com sucesso! ID: {codigo_cliente}, Novo Nome: {nome_cliente}"
             )
         else:
-            print(f"Cliente com ID {código_cliente} não encontrado.")
+            print(f"Cliente com ID {codigo_cliente} não encontrado.")
 
     elif opcao == "4":
         time.sleep(
             1
         )  # Simula um pequeno atraso para melhorar a experiência do usuário.
         print("Remover cliente selecionado.")
-        código_cliente = input("Digite o ID do cliente que deseja remover: ")
+        codigo_cliente = input("Digite o ID do cliente que deseja remover: ")
+        
+        removido = False
         for i, cliente in enumerate(clientes):
-            if cliente["id"] == código_cliente:
+            if cliente["id"] == codigo_cliente:
                 del clientes[i]
+                print(f"Cliente com ID {codigo_cliente} removido com sucesso!")
+                removido = True
                 break
-        print(f"Cliente com ID {código_cliente} removido com sucesso!")
+
+        if not removido:
+            print(f"Cliente com ID {codigo_cliente} não encontrado.")
 
     elif opcao == "5":
+        time.sleep(
+            1
+        )  # Simula um pequeno atraso para melhorar a experiência do usuário.
+        print("Buscar cliente selecionado.")
+        codigo_cliente = input("Digite o ID do cliente ou o nome: ")
+
+        cliente_encontrado = None
+        for cliente in clientes:
+            if cliente["id"] == codigo_cliente or cliente["nome"].lower() == codigo_cliente.lower():
+                cliente_encontrado = cliente
+                break
+        
+        if cliente_encontrado:
+            print(f"Cliente encontrado! ID: {cliente_encontrado['id']} - Nome: {cliente_encontrado['nome']}")
+        else:
+            print(f"Cliente com ID {codigo_cliente} não encontrado.")
+
+    elif opcao == "6":
         time.sleep(
             1
         )  # Simula um pequeno atraso para melhorar a experiência do usuário.
