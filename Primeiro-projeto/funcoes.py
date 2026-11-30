@@ -1,4 +1,5 @@
 import sqlite3
+import os
 
 
 # Função para cadastrar um cliente no banco de dados
@@ -7,7 +8,7 @@ def cadastrar_cliente(codigo, nome):
     cursor = conexao.cursor()
     try:
         cursor.execute(
-            "INSERT INTO clients (codigo, nome) VALUES (?, ?)", (codigo, nome)
+            "INSERT INTO clientes (codigo, nome) VALUES (?, ?)", (codigo, nome)
         )
         conexao.commit()
         print(f"Cliente {codigo} - {nome} cadastrado com sucesso!")
@@ -21,7 +22,7 @@ def cadastrar_cliente(codigo, nome):
 def listar_clientes():
     conexao = sqlite3.connect("banco.db")
     cursor = conexao.cursor()
-    cursor.execute("SELECT codigo, nome FROM clients")
+    cursor.execute("SELECT codigo, nome FROM clientes")
     clientes = cursor.fetchall()
     conexao.close()
 
@@ -37,7 +38,7 @@ def listar_clientes():
 def alterar_cliente(codigo, novo_nome):
     conexao = sqlite3.connect("banco.db")
     cursor = conexao.cursor()
-    cursor.execute("UPDATE clients SET nome = ? WHERE codigo = ?", (novo_nome, codigo))
+    cursor.execute("UPDATE clientes SET nome = ? WHERE codigo = ?", (novo_nome, codigo))
     conexao.commit()
 
     if cursor.rowcount > 0:
@@ -49,7 +50,7 @@ def alterar_cliente(codigo, novo_nome):
 def excluir_cliente(codigo):
     conexao = sqlite3.connect("banco.db")
     cursor = conexao.cursor()
-    cursor.execute("DELETE FROM clients WHERE codigo = ?", (codigo,))
+    cursor.execute("DELETE FROM clientes WHERE codigo = ?", (codigo,))
     conexao.commit()
 
     if cursor.rowcount > 0:
@@ -61,17 +62,16 @@ def excluir_cliente(codigo):
 
 # Buscando cliente cadastrado pelo Nome
 def buscar_cliente(termo):
-     conexao = sqlite3.connect("banco.db")
-     cursor = conexao.cursor()
-     cursor.execute("SELECT codigo, nome FROM clients WHERE codigo = ? OR nome LIKE ?", (termo, f"%{termo}%"))
-     clientes = cursor.fetchall()
-     conexao.close()
+    conexao = sqlite3.connect("banco.db")
+    cursor = conexao.cursor()
+    cursor.execute("SELECT codigo, nome FROM clientes WHERE codigo = ? OR nome LIKE ?", (termo, f"%{termo}%"))
+    clientes = cursor.fetchall()
+    conexao.close()
 
-     if clientes:
-         print("\nClientes encontrados:")
-         for cliente in clientes:
-                print(f"Código: {cliente[0]}, Nome: {cliente[1]}")
-     else:
-         print("Error: Nenhum cliente encontrado com o termo fornecido.")
-                    
+    if clientes:
+        print("\nClientes encontrados:")
+        for cliente in clientes:
+            print(f"Código: {cliente[0]}, Nome: {cliente[1]}")
+    else:
+        print("Erro: Nenhum cliente encontrado com o termo fornecido.")
      
